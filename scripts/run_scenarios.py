@@ -105,6 +105,9 @@ def main():
     parser.add_argument("--extractor", choices=["mock", "llm"], help="defaults to EXTRACTOR in .env")
     parser.add_argument("--runs", type=int, default=3, help="runs per note (default 3)")
     parser.add_argument("--out", default=str(PROJECT_ROOT / "results"), help="output folder")
+    parser.add_argument("--pause", type=float, default=None,
+                        help="seconds to wait between AI calls (default 8 for the real AI, 0 for the mock); "
+                             "free API plans limit how many requests you can send per minute")
     args = parser.parse_args()
 
     settings = load_settings()
@@ -113,11 +116,23 @@ def main():
     extractor = create_extractor(settings)
     notes = json.loads(Path(settings.notes_file).read_text(encoding="utf-8"))
 
+    pause = args.pause if args.pause is not None else (8 if settings.extractor == "llm" else 0)
+
     rows = []
     for note in notes:
         for run in range(1, args.runs + 1):
-            print(f"{note['guest_name']} (room {note['room']}) run {run}/{args.runs}...", flush=True)
+            print(f"{note['guest_name']} (room {note['room']}) run {run}/{args.runs}...", end=" ", flush=True)
             result = run_once(note, settings, extractor)
+            # A rate-limit error is the free plan saying "slow down", not a wrong answer,
+            # so wait and try the same run again (up to 3 times) before recording it.
+            tries = 0
+            while result["ai_error"] and "rate limit" in result["ai_error"] and tries < 3:
+                tries += 1
+                print(f"rate limit, waiting 60s (retry {tries}/3)...", end=" ", flush=True)
+                time.sleep(60)
+                result = run_once(note, settings, extractor)
+            print("ok" if not result["ai_error"] else f"AI failed: {result['ai_error']}", flush=True)
+            time.sleep(pause)
             rows.append({"guest": f"{note['guest_name']} ({note['room']})", "scenario": note["purpose"],
                          "run": run, "expected_types": ", ".join(sorted(note["expected"]["request_types"])) or "none",
                          "expected_allergens": ", ".join(allergens.label(a) for a in note["expected"]["allergens"]) or "none",

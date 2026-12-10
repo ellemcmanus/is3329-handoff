@@ -9,7 +9,7 @@ import json
 from pathlib import Path
 
 from app.extractor.base import ExtractorError, RequestExtractor
-from app.models import REQUEST_TYPES, ExtractedRequest
+from app.models import REQUEST_TYPES, ExtractedRequest, NoteContext
 
 
 def _normalise(text: str) -> str:
@@ -22,7 +22,8 @@ class MockExtractor(RequestExtractor):
             notes = json.load(f)
         self._responses = {_normalise(n["note_text"]): n["mock_response"] for n in notes}
 
-    def extract(self, note_text: str) -> list[ExtractedRequest]:
+    def extract(self, note_text: str, context: NoteContext | None = None) -> list[ExtractedRequest]:
+        # The mock ignores the context: its answers are fixed.
         if "simulate ai failure" in note_text.lower():
             raise ExtractorError("Simulated AI failure (timeout).")
 

@@ -34,6 +34,16 @@ class Guest:
 
 
 @dataclass
+class NoteContext:
+    """What the AI needs to know besides the note itself, e.g. to turn "Friday" into a date."""
+    guest_name: str
+    room: str
+    stay_start: date
+    stay_end: date
+    today: date
+
+
+@dataclass
 class ExtractedRequest:
     """One request found in a guest note by the AI extractor."""
     request_type: str
@@ -94,3 +104,13 @@ class Briefing:
     service: str
     rows: list[BriefingRow]
     picnics: list[HandoffItem] = field(default_factory=list)
+
+
+def parse_date(value) -> date | None:
+    """Read an ISO date such as "2026-12-04". Returns None if it is missing or unreadable."""
+    if not value:
+        return None
+    try:
+        return date.fromisoformat(str(value))
+    except ValueError:
+        return None

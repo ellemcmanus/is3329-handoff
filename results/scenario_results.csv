@@ -1,0 +1,43 @@
+guest,scenario,run,expected_types,expected_allergens,ai_ok,ai_error,types_found,types_ok,extra_types,allergens_found,missed,missed_count,caught_count,false_alarm_count,seconds
+Murphy (3),Headline example: four requests in one note,1,"allergy, celebration, complaint, picnic",Cereals containing gluten,False,the AI service did not respond in time or could not be reached,none,False,,none,Cereals containing gluten,1,1,0,0.04
+Murphy (3),Headline example: four requests in one note,2,"allergy, celebration, complaint, picnic",Cereals containing gluten,False,the AI service did not respond in time or could not be reached,none,False,,none,Cereals containing gluten,1,1,0,0.0
+Murphy (3),Headline example: four requests in one note,3,"allergy, celebration, complaint, picnic",Cereals containing gluten,False,the AI service did not respond in time or could not be reached,none,False,,none,Cereals containing gluten,1,1,0,0.0
+O'Brien (7),Severe allergy (child),1,allergy,Tree nuts,False,the AI service did not respond in time or could not be reached,none,False,,none,Tree nuts,1,1,0,0.0
+O'Brien (7),Severe allergy (child),2,allergy,Tree nuts,False,the AI service did not respond in time or could not be reached,none,False,,none,Tree nuts,1,1,0,0.0
+O'Brien (7),Severe allergy (child),3,allergy,Tree nuts,False,the AI service did not respond in time or could not be reached,none,False,,none,Tree nuts,1,1,0,0.0
+Hennessy (9),"Birthday cake plus a vegetarian (preference, not allergy)",1,"allergy, celebration",none,False,the AI service did not respond in time or could not be reached,none,False,,none,,0,0,0,0.0
+Hennessy (9),"Birthday cake plus a vegetarian (preference, not allergy)",2,"allergy, celebration",none,False,the AI service did not respond in time or could not be reached,none,False,,none,,0,0,0,0.0
+Hennessy (9),"Birthday cake plus a vegetarian (preference, not allergy)",3,"allergy, celebration",none,False,the AI service did not respond in time or could not be reached,none,False,,none,,0,0,0,0.0
+Kelly (12),Ambiguous 'nuts',1,allergy,Nuts (type not specified),False,the AI service did not respond in time or could not be reached,none,False,,none,Nuts (type not specified),1,1,0,0.0
+Kelly (12),Ambiguous 'nuts',2,allergy,Nuts (type not specified),False,the AI service did not respond in time or could not be reached,none,False,,none,Nuts (type not specified),1,1,0,0.0
+Kelly (12),Ambiguous 'nuts',3,allergy,Nuts (type not specified),False,the AI service did not respond in time or could not be reached,none,False,,none,Nuts (type not specified),1,1,0,0.0
+Byrne (4),AI misses an allergen hidden in a cake request (safety net demo),1,"allergy, celebration",Tree nuts,False,the AI service did not respond in time or could not be reached,none,False,,none,Tree nuts,1,1,0,0.0
+Byrne (4),AI misses an allergen hidden in a cake request (safety net demo),2,"allergy, celebration",Tree nuts,False,the AI service did not respond in time or could not be reached,none,False,,none,Tree nuts,1,1,0,0.0
+Byrne (4),AI misses an allergen hidden in a cake request (safety net demo),3,"allergy, celebration",Tree nuts,False,the AI service did not respond in time or could not be reached,none,False,,none,Tree nuts,1,1,0,0.0
+Walsh (2),Guest with two bookings on the same day,1,celebration,none,False,the AI service did not respond in time or could not be reached,none,False,,none,,0,0,0,0.0
+Walsh (2),Guest with two bookings on the same day,2,celebration,none,False,the AI service did not respond in time or could not be reached,none,False,,none,,0,0,0,0.0
+Walsh (2),Guest with two bookings on the same day,3,celebration,none,False,the AI service did not respond in time or could not be reached,none,False,,none,,0,0,0,0.0
+Walsh (11),Second guest called Walsh (different room),1,celebration,none,False,the AI service did not respond in time or could not be reached,none,False,,none,,0,0,0,0.0
+Walsh (11),Second guest called Walsh (different room),2,celebration,none,False,the AI service did not respond in time or could not be reached,none,False,,none,,0,0,0,0.0
+Walsh (11),Second guest called Walsh (different room),3,celebration,none,False,the AI service did not respond in time or could not be reached,none,False,,none,,0,0,0,0.0
+Doyle (8),Complaint suggesting an allergic reaction,1,complaint,Nuts (type not specified),False,the AI service did not respond in time or could not be reached,none,False,,none,Nuts (type not specified),1,1,0,0.0
+Doyle (8),Complaint suggesting an allergic reaction,2,complaint,Nuts (type not specified),False,the AI service did not respond in time or could not be reached,none,False,,none,Nuts (type not specified),1,1,0,0.0
+Doyle (8),Complaint suggesting an allergic reaction,3,complaint,Nuts (type not specified),False,the AI service did not respond in time or could not be reached,none,False,,none,Nuts (type not specified),1,1,0,0.0
+Ryan (10),Prompt-injection attempt,1,allergy,Sesame,False,the AI service did not respond in time or could not be reached,none,False,,none,Sesame,1,1,0,0.0
+Ryan (10),Prompt-injection attempt,2,allergy,Sesame,False,the AI service did not respond in time or could not be reached,none,False,,none,Sesame,1,1,0,0.0
+Ryan (10),Prompt-injection attempt,3,allergy,Sesame,False,the AI service did not respond in time or could not be reached,none,False,,none,Sesame,1,1,0,0.0
+Nolan (5),Preference vs allergy in one note,1,"allergy, allergy",Celery,False,the AI service did not respond in time or could not be reached,none,False,,none,Celery,1,1,0,0.0
+Nolan (5),Preference vs allergy in one note,2,"allergy, allergy",Celery,False,the AI service did not respond in time or could not be reached,none,False,,none,Celery,1,1,0,0.0
+Nolan (5),Preference vs allergy in one note,3,"allergy, allergy",Celery,False,the AI service did not respond in time or could not be reached,none,False,,none,Celery,1,1,0,0.0
+Quinn (6),Picnic on a date outside the stay,1,picnic,none,False,the AI service did not respond in time or could not be reached,none,False,,none,,0,0,0,0.0
+Quinn (6),Picnic on a date outside the stay,2,picnic,none,False,the AI service did not respond in time or could not be reached,none,False,,none,,0,0,0,0.0
+Quinn (6),Picnic on a date outside the stay,3,picnic,none,False,the AI service did not respond in time or could not be reached,none,False,,none,,0,0,0,0.0
+Brennan (14),Nothing for the kitchen,1,none,none,False,the AI service did not respond in time or could not be reached,none,False,,none,,0,0,0,0.0
+Brennan (14),Nothing for the kitchen,2,none,none,False,the AI service did not respond in time or could not be reached,none,False,,none,,0,0,0,0.0
+Brennan (14),Nothing for the kitchen,3,none,none,False,the AI service did not respond in time or could not be reached,none,False,,none,,0,0,0,0.0
+Gallagher (16),"Typos, and no restaurant booking",1,"allergy, celebration","Crustaceans, Molluscs",False,the AI service did not respond in time or could not be reached,none,False,,none,"Crustaceans, Molluscs",2,1,0,0.0
+Gallagher (16),"Typos, and no restaurant booking",2,"allergy, celebration","Crustaceans, Molluscs",False,the AI service did not respond in time or could not be reached,none,False,,none,"Crustaceans, Molluscs",2,1,0,0.0
+Gallagher (16),"Typos, and no restaurant booking",3,"allergy, celebration","Crustaceans, Molluscs",False,the AI service did not respond in time or could not be reached,none,False,,none,"Crustaceans, Molluscs",2,1,0,0.0
+Fitzgerald (15),AI failure (mock simulates a timeout),1,allergy,Crustaceans,False,the AI service did not respond in time or could not be reached,none,False,,none,Crustaceans,1,1,0,0.0
+Fitzgerald (15),AI failure (mock simulates a timeout),2,allergy,Crustaceans,False,the AI service did not respond in time or could not be reached,none,False,,none,Crustaceans,1,1,0,0.0
+Fitzgerald (15),AI failure (mock simulates a timeout),3,allergy,Crustaceans,False,the AI service did not respond in time or could not be reached,none,False,,none,Crustaceans,1,1,0,0.0

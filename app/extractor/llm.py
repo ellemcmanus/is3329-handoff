@@ -103,20 +103,26 @@ class LLMExtractor(RequestExtractor):
         }
         if self.json_mode:
             payload["response_format"] = {"type": "json_object"}
-        headers = {"Content-Type": "application/json"}
+        # Some providers sit behind a firewall that blocks Python's default
+        # "Python-urllib" user agent with HTTP 403, so name the app instead.
+        headers = {"Content-Type": "application/json", "User-Agent": "is3329-handoff/1.0"}
         if self.api_key:
             headers["Authorization"] = f"Bearer {self.api_key}"
 
         try:
             data = self._transport(self.url, headers, payload, self.timeout_seconds)
         except urllib.error.HTTPError as e:
-            if e.code in (401, 403):
+            if e.code == 401:
                 raise ExtractorError("the AI service refused the API key; check LLM_API_KEY") from e
+            if e.code == 403:
+                raise ExtractorError("the AI service blocked the request (HTTP 403); "
+                                     "check LLM_API_KEY and LLM_BASE_URL") from e
             if e.code == 429:
                 raise ExtractorError("the AI service's rate limit was reached; try again shortly") from e
-            raise ExtractorError(f"the AI service returned an error (HTTP {e.code})") from e
+            raise ExtractorError(f"the AI service returned an error (HTTP {e.code}: {_error_detail(e)})") from e
         except (TimeoutError, urllib.error.URLError, OSError) as e:
-            raise ExtractorError("the AI service did not respond in time or could not be reached") from e
+            reason = getattr(e, "reason", None) or e
+            raise ExtractorError(f"the AI service did not respond in time or could not be reached ({reason})") from e
         except ValueError as e:
             raise ExtractorError("the AI service sent a reply that was not JSON") from e
 
@@ -127,6 +133,15 @@ class LLMExtractor(RequestExtractor):
 
 
 # Helpers (module-level so they can be tested on their own) ---------------------------
+
+
+def _error_detail(error: urllib.error.HTTPError) -> str:
+    """The first part of an HTTP error's body, which usually says what was wrong."""
+    try:
+        body = error.read().decode("utf-8", "replace")
+    except Exception:
+        body = ""
+    return (body or str(error.reason)).strip()[:200]
 
 def anonymise(note_text: str, context: NoteContext | None) -> str:
     """Remove the guest's surname, other titled names and room numbers before sending."""

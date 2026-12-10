@@ -120,3 +120,20 @@ def test_wrong_api_key_gives_a_clear_message():
 def test_missing_settings_are_reported_clearly():
     with pytest.raises(ValueError, match="LLM_BASE_URL"):
         LLMExtractor("", None, "")
+
+
+def test_unreachable_service_message_includes_the_reason():
+    error = urllib.error.URLError("getaddrinfo failed")
+    with pytest.raises(ExtractorError, match="getaddrinfo failed"):
+        extractor(failing_with(error)).extract(NOTE, CONTEXT)
+
+
+def test_requests_name_the_app_as_user_agent():
+    seen = {}
+
+    def transport(url, headers, payload, timeout):
+        seen.update(headers)
+        return {"choices": [{"message": {"content": '{"requests": []}'}}]}
+
+    extractor(transport).extract(NOTE, CONTEXT)
+    assert seen["User-Agent"].startswith("is3329-handoff")

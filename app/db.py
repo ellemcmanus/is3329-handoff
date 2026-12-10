@@ -16,6 +16,7 @@ CREATE TABLE IF NOT EXISTS notes (
     note_text TEXT NOT NULL,
     created_at TEXT NOT NULL,
     ai_failed INTEGER NOT NULL DEFAULT 0,
+    ai_error TEXT,
     flags TEXT NOT NULL DEFAULT '[]'
 );
 CREATE TABLE IF NOT EXISTS handoff_items (
@@ -36,4 +37,9 @@ def connect(path: str = ":memory:") -> sqlite3.Connection:
     conn = sqlite3.connect(path, check_same_thread=False)
     conn.row_factory = sqlite3.Row
     conn.executescript(SCHEMA)
+    # D3: a database made by the D2 version has no ai_error column yet, so add it.
+    columns = [row["name"] for row in conn.execute("PRAGMA table_info(notes)")]
+    if "ai_error" not in columns:
+        conn.execute("ALTER TABLE notes ADD COLUMN ai_error TEXT")
+        conn.commit()
     return conn

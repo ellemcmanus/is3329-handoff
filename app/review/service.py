@@ -61,6 +61,27 @@ class ReviewService:
             self.guests.add_allergies(row["guest_id"], item.details["allergens"])
         return self.get_item(item_id)
 
+    def update_item(self, item_id: int, details: dict, flags: list[Flag]) -> None:
+        """Replace a request's details and flags. Confirmed requests can't be changed."""
+        item = self.get_item(item_id)
+        if item is None:
+            raise ConfirmationError("Request not found.")
+        if item.is_confirmed:
+            raise ConfirmationError("This request is already confirmed and can't be changed.")
+        self.conn.execute("UPDATE handoff_items SET details = ?, flags = ? WHERE id = ?",
+                          (json.dumps(details), json.dumps([asdict(f) for f in flags]), item_id))
+        self.conn.commit()
+
+    def remove(self, item_id: int) -> None:
+        """Remove a request the AI got wrong. Confirmed requests can't be removed."""
+        item = self.get_item(item_id)
+        if item is None:
+            raise ConfirmationError("Request not found.")
+        if item.is_confirmed:
+            raise ConfirmationError("This request is already confirmed and can't be removed.")
+        self.conn.execute("DELETE FROM handoff_items WHERE id = ?", (item_id,))
+        self.conn.commit()
+
     def confirmed_for_guest(self, guest_id: int) -> list[HandoffItem]:
         rows = self.conn.execute(
             "SELECT * FROM handoff_items WHERE guest_id = ? AND confirmed_by IS NOT NULL ORDER BY id",

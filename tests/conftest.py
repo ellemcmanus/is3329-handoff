@@ -32,7 +32,8 @@ def system():
     bookings = CsvBookingProvider(DATA_DIR / "synthetic_bookings.csv")
     review = ReviewService(conn, guests)
     intake = IntakeService(conn, MockExtractor(DATA_DIR / "synthetic_notes.json"),
-                           create_handlers(TODAY), SafetyChecker(), guests, bookings, review)
+                           create_handlers(TODAY), SafetyChecker(), guests, bookings, review,
+                           today=TODAY)
     briefing = BriefingService(bookings, guests, review)
 
     class System:

@@ -5,10 +5,39 @@ from flask import Blueprint, abort, current_app, flash, redirect, render_templat
 
 from app import allergens
 from app.intake import GuestNote
+from app.models import REQUEST_TYPES
 from app.review import ConfirmationError
 from app.web import DEMO_STAFF
 
 bp = Blueprint("web", __name__)
+
+# The fields reception can type for each request type (used by the add and edit forms).
+FIELDS = {
+    "allergy": ["person", "allergens", "kind", "severity", "avoid"],
+    "celebration": ["occasion", "date", "service", "request", "message"],
+    "complaint": ["about", "issue", "when"],
+    "picnic": ["people", "date", "pickup_time", "preferences"],
+}
+ALLERGEN_CHOICES = list(allergens.EU_ALLERGENS) + list(allergens.AMBIGUOUS)
+
+
+def details_from_form(request_type: str, form) -> dict:
+    """Read the fields for one request type from a submitted form."""
+    prefix = request_type + "-"
+    details = {}
+    for field in FIELDS[request_type]:
+        if field == "allergens":
+            details["allergens"] = [a for a in form.getlist(prefix + "allergens") if a in ALLERGEN_CHOICES]
+            continue
+        value = form.get(prefix + field, "").strip()
+        if field == "people" and value.isdigit():
+            details[field] = int(value)
+        elif value:
+            details[field] = value
+    if request_type == "allergy":
+        details.setdefault("kind", "allergy")
+        details.setdefault("meals", "all")
+    return details
 
 
 def services():
@@ -64,7 +93,57 @@ def review(note_id):
     if note is None:
         abort(404)
     return render_template("review.html", note=note, items=s.review.items_for_note(note_id),
-                           staff=DEMO_STAFF)
+                           staff=DEMO_STAFF, request_types=REQUEST_TYPES, allergen_choices=ALLERGEN_CHOICES)
+
+
+@bp.route("/review/<int:note_id>/add", methods=["POST"])
+def add_request(note_id):
+    s = services()
+    if s.intake.get_note(note_id) is None:
+        abort(404)
+    request_type = request.form.get("request_type", "")
+    if request_type not in FIELDS:
+        flash("Choose what kind of request to add.")
+        return redirect(url_for("web.review", note_id=note_id))
+    details = details_from_form(request_type, request.form)
+    if request_type == "allergy" and not details["allergens"] and details.get("kind") != "preference":
+        flash("Tick at least one allergen, or choose 'preference'.")
+        return redirect(url_for("web.review", note_id=note_id))
+    s.intake.add_request(note_id, request_type, details)
+    flash(f"Added: {request_type}. Check it, then confirm it.")
+    return redirect(url_for("web.review", note_id=note_id))
+
+
+@bp.route("/review/item/<int:item_id>/edit", methods=["GET", "POST"])
+def edit_request(item_id):
+    s = services()
+    item = s.review.get_item(item_id)
+    if item is None:
+        abort(404)
+    if item.is_confirmed:
+        flash("This request is already confirmed and can't be changed.")
+        return redirect(url_for("web.review", note_id=item.note_id))
+    if request.method == "POST":
+        kept = {k: v for k, v in item.details.items() if k not in FIELDS[item.request_type]}
+        s.intake.edit_request(item_id, kept | details_from_form(item.request_type, request.form))
+        flash(f"Saved changes to the {item.request_type} request.")
+        return redirect(url_for("web.review", note_id=item.note_id))
+    return render_template("edit.html", item=item, note=s.intake.get_note(item.note_id),
+                           allergen_choices=ALLERGEN_CHOICES)
+
+
+@bp.route("/review/item/<int:item_id>/remove", methods=["POST"])
+def remove_request(item_id):
+    s = services()
+    item = s.review.get_item(item_id)
+    if item is None:
+        abort(404)
+    try:
+        s.intake.remove_request(item_id)
+        flash(f"Removed the {item.request_type} request.")
+    except ConfirmationError as e:
+        flash(str(e))
+    return redirect(url_for("web.review", note_id=item.note_id))
 
 
 @bp.route("/review/item/<int:item_id>/confirm", methods=["POST"])

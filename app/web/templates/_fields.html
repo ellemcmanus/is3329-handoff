@@ -1,0 +1,56 @@
+{# Form fields for one request type. `d` holds current values (empty when adding). #}
+{% macro request_fields(rtype, d, allergen_choices) %}
+  {% set p = rtype ~ '-' %}
+  {% if rtype == 'allergy' %}
+    <label>Who <input name="{{ p }}person" value="{{ d.get('person', '') }}" placeholder="e.g. Mrs Smith, or child (8)"></label>
+    <div class="label">Allergens (the 14 regulated EU allergens)</div>
+    <div class="checks">
+      {% for code in allergen_choices %}
+        <label class="check"><input type="checkbox" name="{{ p }}allergens" value="{{ code }}"
+          {% if code in d.get('allergens', []) %}checked{% endif %}> {{ code|allergen }}</label>
+      {% endfor %}
+    </div>
+    <div class="row">
+      <label>Allergy or preference
+        <select name="{{ p }}kind">
+          <option value="allergy" {% if d.get('kind', 'allergy') == 'allergy' %}selected{% endif %}>Allergy</option>
+          <option value="preference" {% if d.get('kind') == 'preference' %}selected{% endif %}>Preference</option>
+        </select>
+      </label>
+      <label>Severity
+        <select name="{{ p }}severity">
+          <option value="" {% if not d.get('severity') %}selected{% endif %}>Not stated</option>
+          <option value="severe" {% if d.get('severity') == 'severe' %}selected{% endif %}>Severe</option>
+        </select>
+      </label>
+      <label>Preference: what to avoid <input name="{{ p }}avoid" value="{{ d.get('avoid', '') }}"></label>
+    </div>
+  {% elif rtype == 'celebration' %}
+    <div class="row">
+      <label>Occasion <input name="{{ p }}occasion" value="{{ d.get('occasion', '') }}" placeholder="birthday"></label>
+      <label>Date <input type="date" name="{{ p }}date" value="{{ d.get('date', '') }}"></label>
+      <label>Meal
+        <select name="{{ p }}service">
+          <option value="" {% if not d.get('service') %}selected{% endif %}>Not stated</option>
+          <option value="lunch" {% if d.get('service') == 'lunch' %}selected{% endif %}>Lunch</option>
+          <option value="dinner" {% if d.get('service') == 'dinner' %}selected{% endif %}>Dinner</option>
+        </select>
+      </label>
+    </div>
+    <label>Request <input name="{{ p }}request" value="{{ d.get('request', '') }}" placeholder="birthday cake"></label>
+    <label>Message to write <input name="{{ p }}message" value="{{ d.get('message', '') }}"></label>
+  {% elif rtype == 'complaint' %}
+    <div class="row">
+      <label>About <input name="{{ p }}about" value="{{ d.get('about', '') }}" placeholder="soup"></label>
+      <label>When <input name="{{ p }}when" value="{{ d.get('when', '') }}" placeholder="Thursday dinner"></label>
+    </div>
+    <label>What was wrong <input name="{{ p }}issue" value="{{ d.get('issue', '') }}"></label>
+  {% elif rtype == 'picnic' %}
+    <div class="row">
+      <label>People <input type="number" min="1" name="{{ p }}people" value="{{ d.get('people', '') }}"></label>
+      <label>Date <input type="date" name="{{ p }}date" value="{{ d.get('date', '') }}"></label>
+      <label>Pickup time <input type="time" name="{{ p }}pickup_time" value="{{ d.get('pickup_time', '') }}"></label>
+    </div>
+    <label>Preferences <input name="{{ p }}preferences" value="{{ d.get('preferences', '') }}"></label>
+  {% endif %}
+{% endmacro %}

@@ -27,6 +27,18 @@
     tr.urgent td { background: #fde2e2; }
     .allergy { font-weight: 600; color: #a11; }
     .muted { color: #666; font-size: 14px; }
+    .card-head { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .tag { font-size: 12px; border-radius: 10px; padding: 1px 8px; background: #eee; }
+    .tag.ai { background: #eef4fb; }
+    .tag.manual { background: #e6f4ea; }
+    .actions { align-items: center; margin-top: 6px; font-size: 14px; }
+    button.link { background: none; border: none; color: #a11; text-decoration: underline; padding: 0; }
+    .label { margin-top: 8px; font-size: 14px; }
+    .checks { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 2px 12px; }
+    label.check { margin-top: 2px; }
+    fieldset.fields { border: 1px solid #ddd; border-radius: 6px; margin: 10px 0; }
+    details.add summary { cursor: pointer; }
+    input[name$="request"], input[name$="message"], input[name$="issue"], input[name$="preferences"] { width: 100%; }
     @media print { nav, form, .noprint { display: none; } }
     @media (max-width: 700px) { .cols { grid-template-columns: 1fr; } }
   </style>

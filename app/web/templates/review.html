@@ -1,9 +1,10 @@
 {% extends "base.html" %}
+{% from "_fields.html" import request_fields %}
 {% block title %}Review requests{% endblock %}
 {% block content %}
 <h1>Review requests: {{ note.guest.name }}, room {{ note.guest.room }}</h1>
 <p class="muted">Stay {{ note.guest.stay_start.strftime('%a %d %b') }} to {{ note.guest.stay_end.strftime('%a %d %b') }}.
-  Suggested by AI: check each request against the original note before confirming.</p>
+  Check each request against the original note before confirming. Nothing reaches the kitchen until it is confirmed.</p>
 
 {% for f in note.flags %}<div class="flag {{ f.level }}">{{ f.message }}</div>{% endfor %}
 
@@ -13,21 +14,25 @@
 {{ note.text }}</div>
 
   <div>
-    {% if note.ai_failed %}
-      <div class="box">The manual entry form (wireframe 5) will be added in Deliverable 3.
-        The safety net above still checked the raw note.</div>
-    {% endif %}
     {% for item in items %}
       <div class="box">
-        <strong>{{ item.request_type|capitalize }}</strong>
-        {% if item.is_confirmed %}<span class="confirmed">Confirmed by {{ item.confirmed_by }} at {{ item.confirmed_at }}</span>{% endif %}
+        <div class="card-head">
+          <strong>{{ item.request_type|capitalize }}</strong>
+          {% if item.details.get('source') == 'manual' %}
+            <span class="tag manual">Added by reception</span>
+          {% else %}
+            <span class="tag ai">Suggested by AI: check it</span>
+          {% endif %}
+          {% if item.details.get('edited') %}<span class="tag">Edited</span>{% endif %}
+        </div>
+        {% if item.is_confirmed %}<div class="confirmed">Confirmed by {{ item.confirmed_by }} at {{ item.confirmed_at }}</div>{% endif %}
         <ul>
-          {% for key, value in item.details.items() %}
+          {% for key, value in item.details.items() if key not in ('source', 'edited') %}
             <li>{{ key|replace('_', ' ') }}:
-              {% if key == 'allergens' %}{{ value|map('allergen')|join(', ') }}{% else %}{{ value }}{% endif %}</li>
+              {% if key == 'allergens' %}{{ value|map('allergen')|join(', ') or 'none' }}{% else %}{{ value }}{% endif %}</li>
           {% endfor %}
         </ul>
-        <div class="muted">From: "{{ item.source_text }}"</div>
+        {% if item.details.get('source') != 'manual' %}<div class="muted">From: "{{ item.source_text }}"</div>{% endif %}
         {% for f in item.flags %}<div class="flag {{ f.level }}">{{ f.message }}</div>{% endfor %}
 
         {% if not item.is_confirmed %}
@@ -41,9 +46,45 @@
             {% endif %}
             <button type="submit">Confirm request</button>
           </form>
+          <div class="row actions">
+            <a href="{{ url_for('web.edit_request', item_id=item.item_id) }}">Edit</a>
+            <form method="post" action="{{ url_for('web.remove_request', item_id=item.item_id) }}">
+              <button type="submit" class="link">Remove</button>
+            </form>
+          </div>
         {% endif %}
       </div>
     {% endfor %}
+
+    <details class="box add" {% if note.ai_failed or not items %}open{% endif %}>
+      <summary><strong>Add a request{% if note.ai_failed %} by hand (AI unavailable){% else %} the AI missed{% endif %}</strong></summary>
+      <form method="post" action="{{ url_for('web.add_request', note_id=note.note_id) }}">
+        <label>Type of request
+          <select name="request_type" id="request_type" required>
+            <option value="">Choose...</option>
+            {% for t in request_types %}<option value="{{ t }}">{{ t|capitalize }}</option>{% endfor %}
+          </select>
+        </label>
+        {% for t in request_types %}
+          <fieldset class="fields" data-type="{{ t }}">
+            <legend>{{ t|capitalize }}</legend>
+            {{ request_fields(t, {}, allergen_choices) }}
+          </fieldset>
+        {% endfor %}
+        <button type="submit">Add request</button>
+      </form>
+    </details>
   </div>
 </div>
+
+<script>
+  // Show only the fields for the chosen request type (all show if scripts are off).
+  const picker = document.getElementById('request_type');
+  const groups = document.querySelectorAll('fieldset.fields');
+  function showFields() {
+    groups.forEach(g => { g.style.display = (g.dataset.type === picker.value) ? '' : 'none'; });
+  }
+  picker.addEventListener('change', showFields);
+  showFields();
+</script>
 {% endblock %}

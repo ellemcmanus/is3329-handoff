@@ -29,7 +29,8 @@ class Services:
         self.bookings = CsvBookingProvider(settings.bookings_file)
         self.review = ReviewService(conn, self.guests)
         self.intake = IntakeService(conn, create_extractor(settings), create_handlers(settings.demo_today),
-                                    SafetyChecker(), self.guests, self.bookings, self.review)
+                                    SafetyChecker(), self.guests, self.bookings, self.review,
+                                    today=settings.demo_today)
         self.briefing = BriefingService(self.bookings, self.guests, self.review)
         with open(settings.notes_file, encoding="utf-8") as f:
             self.examples = json.load(f)  # synthetic notes offered on the New note page

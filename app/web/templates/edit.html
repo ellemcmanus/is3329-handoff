@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% from "_fields.html" import request_fields %}
+{% block title %}Edit request{% endblock %}
+{% block content %}
+<h1>Edit {{ item.request_type }} request: {{ note.guest.name }}, room {{ note.guest.room }}</h1>
+<p class="muted">Correct anything the AI got wrong. The safety checks run again when you save.</p>
+
+<div class="cols">
+  <div class="box original"><strong>Original note</strong>
+
+{{ note.text }}</div>
+
+  <form method="post" class="box">
+    {{ request_fields(item.request_type, item.details, allergen_choices) }}
+    <div class="row">
+      <button type="submit">Save changes</button>
+      <a href="{{ url_for('web.review', note_id=item.note_id) }}">Cancel</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

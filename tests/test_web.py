@@ -41,3 +41,37 @@ def test_confirmed_allergy_appears_on_the_kitchen_briefing(client):
     client.post("/review/item/1/confirm", data={"staff": "Aoife (reception)"})
     page = client.get("/briefing?date=2026-12-04&service=dinner").get_data(as_text=True)
     assert "Murphy" in page and "Cereals containing gluten" in page
+
+
+def test_review_page_offers_edit_remove_and_add(client):
+    page = client.post("/note", data=MURPHY, follow_redirects=True).get_data(as_text=True)
+    assert "Edit" in page and "Remove" in page and "Add a request the AI missed" in page
+    assert "Suggested by AI" in page
+
+
+def test_ai_failure_page_opens_the_manual_entry_form(client):
+    data = dict(MURPHY, guest_name="Fitzgerald", room="15",
+                note_text="Simulate AI failure. Guest is allergic to prawns.")
+    page = client.post("/note", data=data, follow_redirects=True).get_data(as_text=True)
+    assert "AI unavailable" in page
+    assert "Add a request by hand (AI unavailable)" in page
+
+
+def test_manual_allergy_can_be_added_through_the_form(client):
+    data = dict(MURPHY, guest_name="Fitzgerald", room="15",
+                note_text="Simulate AI failure. Guest is allergic to prawns.")
+    client.post("/note", data=data)
+    page = client.post("/review/1/add", data={"request_type": "allergy", "allergy-person": "guest",
+                                             "allergy-allergens": "crustaceans", "allergy-kind": "allergy"},
+                       follow_redirects=True).get_data(as_text=True)
+    assert "Added by reception" in page and "Crustaceans" in page
+
+
+def test_edit_page_saves_changes(client):
+    client.post("/note", data=MURPHY)
+    assert client.get("/review/item/2/edit").status_code == 200
+    page = client.post("/review/item/2/edit", data={"celebration-occasion": "anniversary",
+                                                    "celebration-date": "2026-12-04",
+                                                    "celebration-request": "candle on dessert"},
+                       follow_redirects=True).get_data(as_text=True)
+    assert "candle on dessert" in page and "Edited" in page

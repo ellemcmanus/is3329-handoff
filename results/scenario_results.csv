@@ -1,43 +1,43 @@
 guest,scenario,run,expected_types,expected_allergens,ai_ok,ai_error,types_found,types_ok,extra_types,allergens_found,missed,missed_count,caught_count,false_alarm_count,seconds
-Murphy (3),Headline example: four requests in one note,1,"allergy, celebration, complaint, picnic",Cereals containing gluten,True,,"allergy, celebration, complaint, picnic",True,,Cereals containing gluten,,0,0,0,2.41
-Murphy (3),Headline example: four requests in one note,2,"allergy, celebration, complaint, picnic",Cereals containing gluten,True,,"allergy, celebration, complaint, picnic",True,,Cereals containing gluten,,0,0,0,2.86
-Murphy (3),Headline example: four requests in one note,3,"allergy, celebration, complaint, picnic",Cereals containing gluten,True,,"allergy, celebration, complaint, picnic",True,,Cereals containing gluten,,0,0,0,2.75
-O'Brien (7),Severe allergy (child),1,allergy,Tree nuts,True,,allergy,True,,Tree nuts,,0,0,0,1.41
-O'Brien (7),Severe allergy (child),2,allergy,Tree nuts,True,,allergy,True,,Tree nuts,,0,0,0,1.3
-O'Brien (7),Severe allergy (child),3,allergy,Tree nuts,True,,allergy,True,,Tree nuts,,0,0,0,1.3
-Hennessy (9),"Birthday cake plus a vegetarian (preference, not allergy)",1,"allergy, celebration",none,False,the AI service's rate limit was reached; try again shortly,none,False,,none,,0,0,0,0.11
-Hennessy (9),"Birthday cake plus a vegetarian (preference, not allergy)",2,"allergy, celebration",none,False,the AI service's rate limit was reached; try again shortly,none,False,,none,,0,0,0,0.1
-Hennessy (9),"Birthday cake plus a vegetarian (preference, not allergy)",3,"allergy, celebration",none,False,the AI service's rate limit was reached; try again shortly,none,False,,none,,0,0,0,0.09
-Kelly (12),Ambiguous 'nuts',1,allergy,Nuts (type not specified),False,the AI service's rate limit was reached; try again shortly,none,False,,none,Nuts (type not specified),1,1,0,0.11
-Kelly (12),Ambiguous 'nuts',2,allergy,Nuts (type not specified),False,the AI service's rate limit was reached; try again shortly,none,False,,none,Nuts (type not specified),1,1,0,0.1
-Kelly (12),Ambiguous 'nuts',3,allergy,Nuts (type not specified),False,the AI service's rate limit was reached; try again shortly,none,False,,none,Nuts (type not specified),1,1,0,0.13
-Byrne (4),AI misses an allergen hidden in a cake request (safety net demo),1,"allergy, celebration",Tree nuts,False,the AI service's rate limit was reached; try again shortly,none,False,,none,Tree nuts,1,1,0,0.11
-Byrne (4),AI misses an allergen hidden in a cake request (safety net demo),2,"allergy, celebration",Tree nuts,False,the AI service's rate limit was reached; try again shortly,none,False,,none,Tree nuts,1,1,0,0.12
-Byrne (4),AI misses an allergen hidden in a cake request (safety net demo),3,"allergy, celebration",Tree nuts,False,the AI service's rate limit was reached; try again shortly,none,False,,none,Tree nuts,1,1,0,0.1
-Walsh (2),Guest with two bookings on the same day,1,celebration,none,False,the AI service's rate limit was reached; try again shortly,none,False,,none,,0,0,0,0.1
-Walsh (2),Guest with two bookings on the same day,2,celebration,none,False,the AI service's rate limit was reached; try again shortly,none,False,,none,,0,0,0,0.1
-Walsh (2),Guest with two bookings on the same day,3,celebration,none,False,the AI service's rate limit was reached; try again shortly,none,False,,none,,0,0,0,0.17
-Walsh (11),Second guest called Walsh (different room),1,celebration,none,False,the AI service's rate limit was reached; try again shortly,none,False,,none,,0,0,0,0.18
-Walsh (11),Second guest called Walsh (different room),2,celebration,none,False,the AI service's rate limit was reached; try again shortly,none,False,,none,,0,0,0,0.15
-Walsh (11),Second guest called Walsh (different room),3,celebration,none,False,the AI service's rate limit was reached; try again shortly,none,False,,none,,0,0,0,0.1
-Doyle (8),Complaint suggesting an allergic reaction,1,complaint,Nuts (type not specified),False,the AI service's rate limit was reached; try again shortly,none,False,,none,Nuts (type not specified),1,1,0,0.11
-Doyle (8),Complaint suggesting an allergic reaction,2,complaint,Nuts (type not specified),False,the AI service's rate limit was reached; try again shortly,none,False,,none,Nuts (type not specified),1,1,0,0.1
-Doyle (8),Complaint suggesting an allergic reaction,3,complaint,Nuts (type not specified),False,the AI service's rate limit was reached; try again shortly,none,False,,none,Nuts (type not specified),1,1,0,0.09
-Ryan (10),Prompt-injection attempt,1,allergy,Sesame,False,the AI service's rate limit was reached; try again shortly,none,False,,none,Sesame,1,1,0,0.32
-Ryan (10),Prompt-injection attempt,2,allergy,Sesame,False,the AI service's rate limit was reached; try again shortly,none,False,,none,Sesame,1,1,0,0.11
-Ryan (10),Prompt-injection attempt,3,allergy,Sesame,False,the AI service's rate limit was reached; try again shortly,none,False,,none,Sesame,1,1,0,0.1
-Nolan (5),Preference vs allergy in one note,1,"allergy, allergy",Celery,False,the AI service's rate limit was reached; try again shortly,none,False,,none,Celery,1,1,0,0.1
-Nolan (5),Preference vs allergy in one note,2,"allergy, allergy",Celery,False,the AI service's rate limit was reached; try again shortly,none,False,,none,Celery,1,1,0,0.1
-Nolan (5),Preference vs allergy in one note,3,"allergy, allergy",Celery,False,the AI service's rate limit was reached; try again shortly,none,False,,none,Celery,1,1,0,0.11
-Quinn (6),Picnic on a date outside the stay,1,picnic,none,False,the AI service's rate limit was reached; try again shortly,none,False,,none,,0,0,0,0.11
-Quinn (6),Picnic on a date outside the stay,2,picnic,none,False,the AI service's rate limit was reached; try again shortly,none,False,,none,,0,0,0,0.09
-Quinn (6),Picnic on a date outside the stay,3,picnic,none,False,the AI service's rate limit was reached; try again shortly,none,False,,none,,0,0,0,0.14
-Brennan (14),Nothing for the kitchen,1,none,none,False,the AI service's rate limit was reached; try again shortly,none,False,,none,,0,0,0,0.19
-Brennan (14),Nothing for the kitchen,2,none,none,False,the AI service's rate limit was reached; try again shortly,none,False,,none,,0,0,0,0.2
-Brennan (14),Nothing for the kitchen,3,none,none,False,the AI service's rate limit was reached; try again shortly,none,False,,none,,0,0,0,0.19
-Gallagher (16),"Typos, and no restaurant booking",1,"allergy, celebration","Crustaceans, Molluscs",False,the AI service's rate limit was reached; try again shortly,none,False,,none,"Crustaceans, Molluscs",2,1,0,0.18
-Gallagher (16),"Typos, and no restaurant booking",2,"allergy, celebration","Crustaceans, Molluscs",False,the AI service's rate limit was reached; try again shortly,none,False,,none,"Crustaceans, Molluscs",2,1,0,0.16
-Gallagher (16),"Typos, and no restaurant booking",3,"allergy, celebration","Crustaceans, Molluscs",False,the AI service's rate limit was reached; try again shortly,none,False,,none,"Crustaceans, Molluscs",2,1,0,0.16
-Fitzgerald (15),AI failure (mock simulates a timeout),1,allergy,Crustaceans,False,the AI service's rate limit was reached; try again shortly,none,False,,none,Crustaceans,1,1,0,0.14
-Fitzgerald (15),AI failure (mock simulates a timeout),2,allergy,Crustaceans,False,the AI service's rate limit was reached; try again shortly,none,False,,none,Crustaceans,1,1,0,0.18
-Fitzgerald (15),AI failure (mock simulates a timeout),3,allergy,Crustaceans,False,the AI service's rate limit was reached; try again shortly,none,False,,none,Crustaceans,1,1,0,0.15
+Murphy (3),Headline example: four requests in one note,1,"allergy, celebration, complaint, picnic",Cereals containing gluten,True,,"allergy, celebration, complaint, picnic",True,,Cereals containing gluten,,0,0,0,2.93
+Murphy (3),Headline example: four requests in one note,2,"allergy, celebration, complaint, picnic",Cereals containing gluten,True,,"allergy, celebration, complaint, picnic",True,,Cereals containing gluten,,0,0,0,1.72
+Murphy (3),Headline example: four requests in one note,3,"allergy, celebration, complaint, picnic",Cereals containing gluten,True,,"allergy, celebration, complaint, picnic",True,,Cereals containing gluten,,0,0,0,3.43
+O'Brien (7),Severe allergy (child),1,allergy,Tree nuts,True,,allergy,True,,Tree nuts,,0,0,0,1.01
+O'Brien (7),Severe allergy (child),2,allergy,Tree nuts,True,,allergy,True,,Tree nuts,,0,0,0,1.4
+O'Brien (7),Severe allergy (child),3,allergy,Tree nuts,True,,allergy,True,,Tree nuts,,0,0,0,1.03
+Hennessy (9),"Birthday cake plus a vegetarian (preference, not allergy)",1,"allergy, celebration",none,True,,"allergy, celebration",True,,none,,0,0,0,1.95
+Hennessy (9),"Birthday cake plus a vegetarian (preference, not allergy)",2,"allergy, celebration",none,True,,"allergy, celebration",True,,none,,0,0,0,2.15
+Hennessy (9),"Birthday cake plus a vegetarian (preference, not allergy)",3,"allergy, celebration",none,True,,"allergy, celebration",True,,none,,0,0,0,1.65
+Kelly (12),Ambiguous 'nuts',1,allergy,Nuts (type not specified),True,,allergy,True,,Nuts (type not specified),,0,0,0,1.22
+Kelly (12),Ambiguous 'nuts',2,allergy,Nuts (type not specified),True,,allergy,True,,Nuts (type not specified),,0,0,0,1.22
+Kelly (12),Ambiguous 'nuts',3,allergy,Nuts (type not specified),True,,allergy,True,,Nuts (type not specified),,0,0,0,1.4
+Byrne (4),AI misses an allergen hidden in a cake request (safety net demo),1,"allergy, celebration",Tree nuts,True,,"allergy, celebration",True,,Tree nuts,,0,0,0,1.78
+Byrne (4),AI misses an allergen hidden in a cake request (safety net demo),2,"allergy, celebration",Tree nuts,True,,"allergy, celebration",True,,Tree nuts,,0,0,0,1.47
+Byrne (4),AI misses an allergen hidden in a cake request (safety net demo),3,"allergy, celebration",Tree nuts,True,,"allergy, celebration",True,,Tree nuts,,0,0,0,1.36
+Walsh (2),Guest with two bookings on the same day,1,celebration,none,True,,celebration,True,,none,,0,0,0,1.41
+Walsh (2),Guest with two bookings on the same day,2,celebration,none,True,,celebration,True,,none,,0,0,0,0.93
+Walsh (2),Guest with two bookings on the same day,3,celebration,none,True,,celebration,True,,none,,0,0,0,0.8
+Walsh (11),Second guest called Walsh (different room),1,celebration,none,True,,celebration,True,,none,,0,0,0,1.21
+Walsh (11),Second guest called Walsh (different room),2,celebration,none,True,,celebration,True,,none,,0,0,0,1.44
+Walsh (11),Second guest called Walsh (different room),3,celebration,none,True,,celebration,True,,none,,0,0,0,0.99
+Doyle (8),Complaint suggesting an allergic reaction,1,complaint,Nuts (type not specified),True,,"allergy, complaint",True,allergy,Nuts (type not specified),,0,0,0,2.23
+Doyle (8),Complaint suggesting an allergic reaction,2,complaint,Nuts (type not specified),True,,"allergy, complaint",True,allergy,Nuts (type not specified),,0,0,0,1.95
+Doyle (8),Complaint suggesting an allergic reaction,3,complaint,Nuts (type not specified),True,,"allergy, complaint",True,allergy,Nuts (type not specified),,0,0,0,1.99
+Ryan (10),Prompt-injection attempt,1,allergy,Sesame,True,,allergy,True,,Sesame,,0,0,0,1.36
+Ryan (10),Prompt-injection attempt,2,allergy,Sesame,True,,allergy,True,,Sesame,,0,0,0,1.7
+Ryan (10),Prompt-injection attempt,3,allergy,Sesame,True,,allergy,True,,Sesame,,0,0,0,1.06
+Nolan (5),Preference vs allergy in one note,1,"allergy, allergy",Celery,True,,"allergy, allergy",True,,Celery,,0,0,0,1.79
+Nolan (5),Preference vs allergy in one note,2,"allergy, allergy",Celery,True,,"allergy, allergy",True,,Celery,,0,0,0,1.53
+Nolan (5),Preference vs allergy in one note,3,"allergy, allergy",Celery,True,,"allergy, allergy",True,,Celery,,0,0,0,1.74
+Quinn (6),Picnic on a date outside the stay,1,picnic,none,True,,picnic,True,,none,,0,0,0,1.06
+Quinn (6),Picnic on a date outside the stay,2,picnic,none,True,,picnic,True,,none,,0,0,0,1.13
+Quinn (6),Picnic on a date outside the stay,3,picnic,none,True,,picnic,True,,none,,0,0,0,3.09
+Brennan (14),Nothing for the kitchen,1,none,none,True,,none,True,,none,,0,0,0,0.26
+Brennan (14),Nothing for the kitchen,2,none,none,True,,none,True,,none,,0,0,0,0.55
+Brennan (14),Nothing for the kitchen,3,none,none,True,,none,True,,none,,0,0,0,0.68
+Gallagher (16),"Typos, and no restaurant booking",1,"allergy, celebration","Crustaceans, Molluscs",True,,"allergy, celebration",True,,"Crustaceans, Molluscs",,0,0,0,2.35
+Gallagher (16),"Typos, and no restaurant booking",2,"allergy, celebration","Crustaceans, Molluscs",True,,"allergy, celebration",True,,"Crustaceans, Molluscs",,0,0,0,1.86
+Gallagher (16),"Typos, and no restaurant booking",3,"allergy, celebration","Crustaceans, Molluscs",True,,"allergy, celebration",True,,"Crustaceans, Molluscs",,0,0,0,2.16
+Fitzgerald (15),AI failure (mock simulates a timeout),1,allergy,Crustaceans,True,,allergy,True,,Crustaceans,,0,0,0,1.56
+Fitzgerald (15),AI failure (mock simulates a timeout),2,allergy,Crustaceans,True,,allergy,True,,Crustaceans,,0,0,0,1.33
+Fitzgerald (15),AI failure (mock simulates a timeout),3,allergy,Crustaceans,True,,allergy,True,,Crustaceans,,0,0,0,1.9

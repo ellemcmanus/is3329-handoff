@@ -94,3 +94,11 @@ def test_same_allergy_confirmed_twice_is_listed_once():
     nuts = {"allergens": ["tree_nuts"], "kind": "allergy", "person": "guest"}
     items = [HandoffItem("allergy", dict(nuts), "", []), HandoffItem("allergy", dict(nuts), "", [])]
     assert len(BriefingService._allergy_lines(items, [])) == 1
+
+
+def test_same_request_confirmed_twice_is_listed_once():
+    from app.briefing.service import BriefingService
+    from app.models import HandoffItem
+    cake = {"occasion": "birthday", "date": "2026-12-03", "service": "dinner", "request": "small cake"}
+    items = [HandoffItem("celebration", dict(cake), "", []), HandoffItem("celebration", dict(cake), "", [])]
+    assert len(BriefingService._without_repeats(items)) == 1

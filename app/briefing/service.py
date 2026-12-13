@@ -29,12 +29,12 @@ class BriefingService:
                 continue
             confirmed = self.review.confirmed_for_guest(guest.guest_id)
             allergy_lines = self._allergy_lines(confirmed, guest.allergies)
-            requests = [i for i in confirmed if self._belongs_to_meal(i, day, service)]
+            requests = self._without_repeats([i for i in confirmed if self._belongs_to_meal(i, day, service)])
             urgent = any(f.level == URGENT for i in requests for f in i.flags)
             rows.append(BriefingRow(booking, allergy_lines, requests, urgent))
 
-        picnics = [i for i in self.review.confirmed_of_type(PICNIC)
-                   if parse_date(i.details.get("date")) == day]
+        picnics = self._without_repeats([i for i in self.review.confirmed_of_type(PICNIC)
+                                         if parse_date(i.details.get("date")) == day])
         return Briefing(day, service, rows, picnics)
 
     @staticmethod
@@ -57,6 +57,19 @@ class BriefingService:
             if code not in shown:
                 lines.append(allergens.label(code))
         return lines
+
+    @staticmethod
+    def _without_repeats(items: list[HandoffItem]) -> list[HandoffItem]:
+        """Keep one of each request: the same note analysed and confirmed twice
+        (or the guest asking twice) should not put two cakes on the briefing."""
+        kept, seen = [], set()
+        for item in items:
+            key = (item.request_type, tuple(sorted((k, str(v)) for k, v in item.details.items()
+                                                   if k not in ("booking", "source", "edited"))))
+            if key not in seen:
+                seen.add(key)
+                kept.append(item)
+        return kept
 
     @staticmethod
     def _belongs_to_meal(item: HandoffItem, day: date, service: str) -> bool:

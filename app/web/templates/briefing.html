@@ -13,6 +13,13 @@
   <button type="submit">Show</button>
   <button type="button" onclick="window.print()">Print</button>
 </form>
+{% if quick_links %}
+<p class="noprint">Services with bookings this week:
+  {% for d, svc in quick_links %}
+    <a href="{{ url_for('web.briefing', date=d.isoformat(), service=svc) }}">{{ d.strftime('%a %d %b') }} {{ svc }}</a>{% if not loop.last %} &middot; {% endif %}
+  {% endfor %}
+</p>
+{% endif %}
 <p class="muted">Only requests confirmed by reception are shown. Ordered by seating time.</p>
 
 {% set urgent_rows = briefing.rows | selectattr('urgent') | list %}
@@ -45,14 +52,14 @@
   {% endfor %}
 </table>
 {% else %}
-  <p>No bookings for this service.</p>
+  <p>No restaurant bookings for this service. Use the links above to open a service that has bookings.</p>
 {% endif %}
 
 <h2>Picnics for {{ briefing.day.strftime('%a %d %b') }}</h2>
 {% if briefing.picnics %}
 <ul>
   {% for p in briefing.picnics %}
-    <li>{{ p.details.people }} people, pickup {{ p.details.pickup_time or '(time not given)' }}{% if p.details.preferences %}, {{ p.details.preferences }}{% endif %}
+    <li>{{ p.details.people ~ ' people' if p.details.people else 'Number of people not given' }}, pickup {{ p.details.pickup_time or '(time not given)' }}{% if p.details.preferences %}, {{ p.details.preferences }}{% endif %}
       {% for f in p.flags if 'allergy applies' in f.message|lower %}<div class="flag warning">{{ f.message }}</div>{% endfor %}</li>
   {% endfor %}
 </ul>

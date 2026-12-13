@@ -77,3 +77,20 @@ def test_picnic_appears_on_its_day_with_allergy_carried_over(system):
     picnics = system.briefing.build(date(2026, 12, 3), "dinner").picnics
     assert len(picnics) == 1
     assert any("Cereals containing gluten" in f.message for f in picnics[0].flags)
+
+
+def test_celebration_with_no_service_shows_at_dinner():
+    from datetime import date
+    from app.briefing.service import BriefingService
+    from app.models import HandoffItem
+    cake = HandoffItem("celebration", {"occasion": "birthday", "date": "2026-12-03", "service": None}, "", [])
+    assert BriefingService._belongs_to_meal(cake, date(2026, 12, 3), "dinner")
+    assert not BriefingService._belongs_to_meal(cake, date(2026, 12, 3), "lunch")
+
+
+def test_same_allergy_confirmed_twice_is_listed_once():
+    from app.briefing.service import BriefingService
+    from app.models import HandoffItem
+    nuts = {"allergens": ["tree_nuts"], "kind": "allergy", "person": "guest"}
+    items = [HandoffItem("allergy", dict(nuts), "", []), HandoffItem("allergy", dict(nuts), "", [])]
+    assert len(BriefingService._allergy_lines(items, [])) == 1

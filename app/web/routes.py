@@ -1,5 +1,5 @@
 """Flask routes. Each route reads the form, calls one component, and renders a page."""
-from datetime import date
+from datetime import date, timedelta
 
 from flask import Blueprint, abort, current_app, flash, redirect, render_template, request, url_for
 
@@ -172,4 +172,8 @@ def briefing():
     service = request.args.get("service", "dinner")
     if service not in ("lunch", "dinner"):
         service = "dinner"
-    return render_template("briefing.html", briefing=s.briefing.build(day, service))
+    # Quick links to the services in the coming week that have restaurant bookings,
+    # so nobody has to guess which day to open (asked through the BookingProvider interface).
+    quick_links = [(d, svc) for d in (default_day + timedelta(days=n) for n in range(7))
+                   for svc in ("lunch", "dinner") if s.bookings.get_service(d, svc)]
+    return render_template("briefing.html", briefing=s.briefing.build(day, service), quick_links=quick_links)

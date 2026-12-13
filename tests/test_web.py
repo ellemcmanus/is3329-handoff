@@ -75,3 +75,10 @@ def test_edit_page_saves_changes(client):
                                                     "celebration-request": "candle on dessert"},
                        follow_redirects=True).get_data(as_text=True)
     assert "candle on dessert" in page and "Edited" in page
+
+
+def test_briefing_links_to_the_services_that_have_bookings(client):
+    page = client.get("/briefing").get_data(as_text=True)
+    assert "Services with bookings this week" in page
+    assert "date=2026-12-04&amp;service=dinner" in page or "date=2026-12-04&service=dinner" in page
+    assert "date=2026-12-03&amp;service=dinner" in page or "date=2026-12-03&service=dinner" in page

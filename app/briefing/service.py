@@ -9,9 +9,8 @@ from datetime import date
 from app import allergens
 from app.bookings import BookingProvider
 from app.guests import GuestRepository
-from app.handlers.base import RequestHandler
 from app.models import (ALLERGY, CELEBRATION, COMPLAINT, PICNIC, URGENT, Briefing, BriefingRow,
-                        HandoffItem)
+                        HandoffItem, parse_date)
 from app.review import ReviewService
 
 
@@ -35,7 +34,7 @@ class BriefingService:
             rows.append(BriefingRow(booking, allergy_lines, requests, urgent))
 
         picnics = [i for i in self.review.confirmed_of_type(PICNIC)
-                   if RequestHandler.parse_date(i.details.get("date")) == day]
+                   if parse_date(i.details.get("date")) == day]
         return Briefing(day, service, rows, picnics)
 
     @staticmethod
@@ -50,7 +49,9 @@ class BriefingService:
             extras = [x for x in (item.details.get("person"), item.details.get("severity")) if x]
             if item.details.get("kind") == "preference":
                 extras.append("preference")
-            lines.append(text + (f" ({', '.join(extras)})" if extras else ""))
+            line = text + (f" ({', '.join(extras)})" if extras else "")
+            if line not in lines:  # the same allergy confirmed from two notes is shown once
+                lines.append(line)
         # Allergies already on the guest's profile from an earlier note.
         for code in profile_codes:
             if code not in shown:
@@ -62,6 +63,9 @@ class BriefingService:
         if item.request_type == COMPLAINT:
             return True  # the kitchen should know before the guest's next meal
         if item.request_type == CELEBRATION:
-            item_day = RequestHandler.parse_date(item.details.get("date"))
-            return item_day == day and item.details.get("service", service) == service
+            item_day = parse_date(item.details.get("date"))
+            # The AI only fills "service" when the guest said lunch or dinner, and may send
+            # it as null, so a celebration with no service shows at dinner (the usual case).
+            item_service = (item.details.get("service") or "dinner").strip().lower()
+            return item_day == day and item_service == service
         return False

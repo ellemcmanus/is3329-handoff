@@ -149,7 +149,7 @@ Open `.env`:
 pytest
 ```
 
-Expected result: **73 passed**. The automated tests use the mock AI and a fake network, so they need
+Expected result: **79 passed**. The automated tests use the mock AI and a fake network, so they need
 no API key, cost nothing and always give the same result.
 
 To test the **real AI** on every synthetic note (3 runs each) and produce the results tables for
